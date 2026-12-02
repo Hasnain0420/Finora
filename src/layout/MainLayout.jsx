@@ -92,6 +92,14 @@ export default function MainLayout() {
     }
   };
 
+  const handleSignOut = async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    console.error("Sign-out error:", error.message);
+  }
+};
+
   // Wait until Supabase checks the authentication session.
   if (authLoading) {
     return <div>Checking authentication...</div>;
@@ -118,13 +126,14 @@ export default function MainLayout() {
 
       <main className="main_content">
         <Header
-          description={page?.description}
-          onMenuClick={toggleSidebar}
-          isLoggedIn={Boolean(user)}
-          user={user}
-          authLoading={authLoading}
-          onSignIn={handleSignIn}
-        />
+  description={page?.description}
+  onMenuClick={toggleSidebar}
+  isLoggedIn={Boolean(user)}
+  user={user}
+  authLoading={authLoading}
+  onSignIn={handleSignIn}
+  onSignOut={handleSignOut}
+/>
 
         <div className="page_content">
           <Outlet />

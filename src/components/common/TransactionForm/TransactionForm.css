@@ -279,3 +279,9 @@
     padding: 12px;
   }
 }
+
+@media (max-width: 768px) {
+  .transaction_type {
+    display: flex !important;
+  }
+}

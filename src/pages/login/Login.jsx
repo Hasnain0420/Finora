@@ -22,17 +22,20 @@ export default function Login() {
   }, []);
 
   const handleSignIn = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${window.location.origin}/dashboard`,
+      queryParams: {
+        prompt: "select_account",
       },
-    });
+    },
+  });
 
-    if (error) {
-      console.error("Google sign-in error:", error.message);
-    }
-  };
+  if (error) {
+    console.error("Google sign-in error:", error.message);
+  }
+};
 
   if (authLoading) {
     return <div>Checking authentication...</div>;

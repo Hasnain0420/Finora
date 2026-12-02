@@ -1,7 +1,7 @@
 
-import React from "react";
+import React, { useState } from "react";
 import "./header.css";
-import { Bell, Menu } from "lucide-react";
+import { Bell, Menu, LogOut } from "lucide-react";
 
 export default function Header({
   description,
@@ -10,7 +10,10 @@ export default function Header({
   user,
   authLoading,
   onSignIn,
+  onSignOut,
 }) {
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+
   const fullName =
     user?.user_metadata?.full_name ||
     user?.user_metadata?.name ||
@@ -41,6 +44,11 @@ export default function Header({
     greeting = "Good Evening";
   } else {
     greeting = "Good to See You";
+  }
+
+  async function handleLogout() {
+    setIsProfileOpen(false);
+    await onSignOut();
   }
 
   return (
@@ -74,19 +82,40 @@ export default function Header({
 
         {!authLoading &&
           (isLoggedIn ? (
-            <div
-              className="profile_avatar"
-              title={fullName}
-              aria-label={`Profile: ${fullName}`}
-            >
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt={fullName}
-                  className="profile_image"
-                />
-              ) : (
-                initials
+            <div className="profile_container">
+              <button
+                className="profile_avatar"
+                type="button"
+                title={fullName}
+                aria-label={`Profile: ${fullName}`}
+                aria-expanded={isProfileOpen}
+                aria-haspopup="true"
+                onClick={() =>
+                  setIsProfileOpen((previous) => !previous)
+                }
+              >
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt={fullName}
+                    className="profile_image"
+                  />
+                ) : (
+                  initials
+                )}
+              </button>
+
+              {isProfileOpen && (
+                <div className="profile_dropdown">
+                  <button
+                    className="sign_out_option"
+                    type="button"
+                    onClick={handleLogout}
+                  >
+                    <LogOut size={16} />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
               )}
             </div>
           ) : (
