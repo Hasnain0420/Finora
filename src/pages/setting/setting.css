@@ -3,10 +3,16 @@
 
 .setting_page {
   width: 100%;
-  max-width: 900px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 5px 18px 10px;
   color: #1f2937;
+}
+
+.report_page_title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .setting_header {

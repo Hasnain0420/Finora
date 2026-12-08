@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import "./Setting.css";
 
 export default function Setting() {
   const navigate = useNavigate();
@@ -106,57 +107,87 @@ export default function Setting() {
     completeDeletion();
   }, []);
 
-  return (
-    <div>
-      <h1>Settings</h1>
+  
+return (
+  <div className="setting_page">
+    <div className="setting_header">
+      <h1 className="report_page_title">Settings</h1>
+      <p>Manage your account and preferences.</p>
+    </div>
 
-      <section>
+    <section className="setting_section">
+      <div className="setting_section_header">
+        <div className="setting_icon">
+          <i className="fa-solid fa-user-shield"></i>
+        </div>
+
         <h2>Account Management</h2>
+      </div>
 
-        <p>
-          Permanently delete your Finora account and all associated
-          transaction data. This action cannot be undone.
-        </p>
+      <p className="setting_section_description">
+        Permanently delete your Finora account and all associated
+        transaction data. This action cannot be undone.
+      </p>
 
-        <button
-          type="button"
-          onClick={() => setShowConfirmation(true)}
-          disabled={loading}
-        >
-          Delete Account
-        </button>
-      </section>
+      <button
+        type="button"
+        className="setting_delete_button"
+        onClick={() => setShowConfirmation(true)}
+        disabled={loading}
+      >
+        Delete Account
+      </button>
+    </section>
 
-      {showConfirmation && (
-        <div>
+    {showConfirmation && (
+      <div className="setting_modal_overlay">
+        <div className="setting_modal">
+          <div className="setting_modal_icon">
+            <i className="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
           <h2>Are you sure?</h2>
 
           <p>
             Your account and all associated transactions will be
-            permanently deleted.
+            permanently deleted. This action cannot be undone.
           </p>
 
-          <button
-            type="button"
-            onClick={() => setShowConfirmation(false)}
-            disabled={loading}
-          >
-            Cancel
-          </button>
+          <div className="setting_modal_actions">
+            <button
+              type="button"
+              className="setting_cancel_button"
+              onClick={() => setShowConfirmation(false)}
+              disabled={loading}
+            >
+              Cancel
+            </button>
 
-          <button
-            type="button"
-            onClick={handleGoogleReauthentication}
-            disabled={loading}
-          >
-            {loading ? "Please wait..." : "Continue with Google"}
-          </button>
+            <button
+              type="button"
+              className="setting_confirm_button"
+              onClick={handleGoogleReauthentication}
+              disabled={loading}
+            >
+              {loading ? "Please wait..." : "Continue with Google"}
+            </button>
+          </div>
         </div>
-      )}
+      </div>
+    )}
 
-      {loading && <p>Processing your request...</p>}
+    {loading && (
+      <p className="setting_loading">
+        Processing your request...
+      </p>
+    )}
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
-    </div>
-  );
+    {error && (
+      <p className="setting_error">
+        {error}
+      </p>
+    )}
+  </div>
+);
+
 }
