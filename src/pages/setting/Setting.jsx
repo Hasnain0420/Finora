@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
-import "./Setting.css";
+import "./setting.css";
 
 export default function Setting() {
   const navigate = useNavigate();
