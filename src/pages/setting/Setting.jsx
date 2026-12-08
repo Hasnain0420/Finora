@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import { Trash2 } from "lucide-react";
 import "./setting.css";
 
 export default function Setting() {
@@ -118,7 +119,7 @@ return (
     <section className="setting_section">
       <div className="setting_section_header">
         <div className="setting_icon">
-          <i className="fa-solid fa-user-shield"></i>
+          <Trash2 size={21} strokeWidth={2} />
         </div>
 
         <h2>Account Management</h2>
@@ -142,9 +143,9 @@ return (
     {showConfirmation && (
       <div className="setting_modal_overlay">
         <div className="setting_modal">
-          <div className="setting_modal_icon">
-            <i className="fa-solid fa-triangle-exclamation"></i>
-          </div>
+          <div className="setting_icon">
+          <Trash2 size={21} strokeWidth={2} />
+        </div>
 
           <h2>Are you sure?</h2>
 
